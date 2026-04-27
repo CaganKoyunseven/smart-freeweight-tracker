@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Smart Free Weight Tracker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-mega", "id": "mega", "top": 202.2, "left": 178.8, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": 20,
+      "left": 20,
+      "attrs": { "i2cAddress": "0x68" }
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled1",
+      "top": 20,
+      "left": 250,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-ky-040", "id": "enc1", "top": 20, "left": 500, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 415.2,
+      "left": 597,
+      "attrs": { "volume": "0.5" }
+    },
+    { "type": "wokwi-resistor", "id": "r1", "top": 380, "left": 600, "attrs": { "value": "100" } }
+  ],
+  "connections": [
+    [ "mega:GND.1", "imu1:GND", "black",  [ "h-20", "v0" ] ],
+    [ "mega:5V",    "imu1:VCC", "red",    [ "h-20", "v0" ] ],
+    [ "mega:20",    "imu1:SDA", "green",  [ "h0", "v-60", "h-160" ] ],
+    [ "mega:21",    "imu1:SCL", "yellow", [ "h0", "v-80", "h-160" ] ],
+    [ "mega:GND.2", "oled1:GND","black",  [ "h0", "v-160", "h60" ] ],
+    [ "mega:5V",    "oled1:VCC","red",    [ "h0", "v-140", "h60" ] ],
+    [ "mega:20",    "oled1:SDA","green",  [ "h0", "v-60" ] ],
+    [ "mega:21",    "oled1:SCL","yellow", [ "h0", "v-80" ] ],
+    [ "mega:GND.3", "enc1:GND", "black",  [ "h0", "v-160", "h300" ] ],
+    [ "mega:5V",    "enc1:+",   "red",    [ "h0", "v-140", "h300" ] ],
+    [ "mega:2",     "enc1:CLK", "blue",   [ "h0", "v-100", "h300" ] ],
+    [ "mega:3",     "enc1:DT",  "purple", [ "h0", "v-120", "h300" ] ],
+    [ "mega:4",     "enc1:SW",  "orange", [ "h0", "v-80",  "h300" ] ],
+    [ "mega:5",     "r1:1",     "brown",  [ "h380", "v0" ] ],
+    [ "r1:2",       "bz1:1",    "brown",  [ "v40" ] ],
+    [ "mega:GND.4", "bz1:2",    "black",  [ "h380", "v200" ] ]
+  ],
+  "dependencies": {}
+}
